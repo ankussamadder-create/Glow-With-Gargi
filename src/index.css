@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plum: #5a1a4e;
+  --color-plum-dark: #43113a;
+  --color-plum-soft: #7a2d6b;
+  --color-ivory: #fff6f3;
+  --color-blush: #fbefe9;
+  --color-lilac: #e9d5e8;
+  --color-lilac-soft: #f4ebf3;
+  --color-gold: #d9a441;
+  --color-ink: #2b1928;
+  --color-muted: #654e61;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+
+  --shadow-soft: 0 12px 32px -12px rgba(90, 26, 78, 0.12), 0 4px 12px -4px rgba(90, 26, 78, 0.06);
+  --shadow-card: 0 8px 24px -10px rgba(90, 26, 78, 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-plum);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-sans);
+}
+
+/* Soft hero blend masking */
+.hero-portrait-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.65) 14%, black 28%, black 98%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.65) 14%, black 28%, black 98%, transparent 100%);
+}
+
+@media (max-width: 1023px) {
+  .hero-portrait-fade {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 92%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 92%, transparent 100%);
+  }
+}
+
+/* 3D card flip for Tarot Pick-a-Card */
+.tarot-perspective {
+  perspective: 1200px;
+}
+
+.tarot-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarot-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.tarot-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.tarot-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Decorative hairline gradient flanking headings */
+.heading-rule-left {
+  background: linear-gradient(to left, rgba(90, 26, 78, 0.45), rgba(90, 26, 78, 0.04));
+}
+
+.heading-rule-right {
+  background: linear-gradient(to right, rgba(90, 26, 78, 0.45), rgba(90, 26, 78, 0.04));
+}
+
+.gold-rule-left {
+  background: linear-gradient(to left, rgba(217, 164, 65, 0.65), rgba(217, 164, 65, 0.05));
+}
+
+.gold-rule-right {
+  background: linear-gradient(to right, rgba(217, 164, 65, 0.65), rgba(217, 164, 65, 0.05));
+}
